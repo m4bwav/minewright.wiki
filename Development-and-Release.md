@@ -41,14 +41,14 @@ On 2026-10-27 all three passed on Windows with Python 3.14.6: `check_skills.py` 
 
 `scripts/budget.py` sets green, yellow and red limits on what every session loads (the descriptions) and on the installed size. Red fails CI. Its report on 2026-10-27:
 
-<!-- outputs: skip (budget.py's report from the docs branch on 2026-10-27; it is not in the verification program) -->
+<!-- outputs: skip (budget.py's report on 2026-10-27, after the README banner and plugin icon were added; it is not in the verification program) -->
 ```text
 largest description characters (always loaded; spec limit 1,024)        946  green<=950   yellow<=1024  green  minewright-server
 all descriptions tokens together (always loaded)                       1162  green<=1200  yellow<=1600  green  5 skills
 largest SKILL.md tokens (loaded on every use)                          2468  green<=2500  yellow<=3500  green  minewright-project
 largest reference or script tokens (loaded on demand)                  4925  green<=5000  yellow<=6500  green  minewright-checks/mw_check.py
 installed skills folder KB                                              223  green<=256   yellow<=400   green
-tracked repository KB outside examples/                                 286  green<=768   yellow<=2048  green
+tracked repository KB outside examples/                                 510  green<=768   yellow<=2048  green
 example add-ons KB (not installed with the skills)                     1026  green<=1536  yellow<=3072  green
 budget: GREEN
 ```

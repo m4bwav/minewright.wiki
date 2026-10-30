@@ -48,4 +48,4 @@ Out of scope for now. If it comes, it gets its own `minewright-java-*` skills ra
 
 ## Is there a release I can download?
 
-Not yet. On 2026-10-27 the repository had no tag and no GitHub release. The release workflow is ready: a `v0.1.0` tag will attach a zip of the skills and the example's `.mcaddon` ([Development and release](Development-and-Release#releases)). Until then, install from a clone ([Getting started](Getting-Started)) and build the `.mcaddon` with `npm run pack`.
+Yes. Each [GitHub release](https://github.com/m4bwav/minewright/releases/latest) attaches a zip of the skills and the example's `.mcaddon` ([Development and release](Development-and-Release#releases)). Players can also get the add-on from CurseForge: [The Given (given.jar)](https://www.curseforge.com/minecraft-bedrock/addons/the-given-given-jar).

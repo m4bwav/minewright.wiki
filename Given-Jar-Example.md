@@ -102,7 +102,7 @@ What only a person can check (rendering, HUD, sounds, the hunt, the totem) is in
 
 ## Install
 
-[INSTALL.md](https://github.com/m4bwav/minewright/blob/main/examples/given-jar/INSTALL.md) covers Windows: close Minecraft, double-click the `.mcaddon`, activate the behavior pack on a world with experiments off, and turn on LAN. Other platforms: [Platforms and install](Platforms-and-Install). No release has been tagged yet, so the `.mcaddon` is not attached anywhere; build it with `npm run pack`.
+[INSTALL.md](https://github.com/m4bwav/minewright/blob/main/examples/given-jar/INSTALL.md) covers Windows: close Minecraft, double-click the `.mcaddon`, activate the behavior pack on a world with experiments off, and turn on LAN. Other platforms: [Platforms and install](Platforms-and-Install). Download the `.mcaddon` from [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/the-given-given-jar) or the [GitHub release](https://github.com/m4bwav/minewright/releases/latest), or build it with `npm run pack`.
 
 ## Known limits
 

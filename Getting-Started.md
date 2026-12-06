@@ -1,11 +1,13 @@
+New to this? Install [Python](Install-Python) first, then [Node](Install-Node) when you build an add-on. Stuck? See [Troubleshooting](Troubleshooting).
+
 minewright installs nothing on its own. The skills are instructions your agent reads, plus two standard-library Python scripts. Node packages, Mojang's Creator Tools, Bedrock Dedicated Server (which comes under the Minecraft EULA) and any Windows network exemption are left to you to approve.
 
 ## What you need
 
 - An agent that reads Agent Skills: Claude Code, GitHub Copilot (Copilot CLI and VS Code), Codex, Cursor, or another that looks in a skills folder.
-- Python 3.9 or later for `mw_check.py` and `bds_run.py`. CI runs both on 3.9 and 3.14, on Linux, macOS and Windows.
-- Node for your add-on's TypeScript build. The example add-on asks for Node 24 (`"engines": { "node": ">=24" }`), because its tests run `.ts` files directly through Node's type stripping. Creator Tools needs Node 22 or later.
-- For live tests, a Windows or Linux x64 machine: Bedrock Dedicated Server ships for those two only. On macOS use a Linux VM or container.
+- [Python 3.9 or later](Install-Python) for `mw_check.py` and `bds_run.py`. CI runs both on 3.9 and 3.14, on Linux, macOS and Windows.
+- [Node](Install-Node) for your add-on's TypeScript build. The example add-on asks for Node 24 (`"engines": { "node": ">=24" }`), because its tests run `.ts` files directly through Node's type stripping. Creator Tools needs Node 22 or later.
+- For live tests, a Windows or Linux x64 machine: Bedrock Dedicated Server ships for those two only. On macOS use a Linux VM or container. [Live server tests](Live-Server-Tests#getting-bds-once-with-your-yes) covers getting it.
 
 ## Claude Code
 

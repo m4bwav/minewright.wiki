@@ -3,6 +3,9 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install Node.js](Install-Node)
+- [Troubleshooting](Troubleshooting)
 - [Platforms and install](Platforms-and-Install)
 - [The given.jar example](Given-Jar-Example)
 - [Checks and the BDS harness](Checks-and-the-BDS-Harness)

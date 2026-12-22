@@ -85,7 +85,7 @@ When a packaged file changes, bump `.claude-plugin/plugin.json` and `plugin.json
 4. builds the example add-on (`npm ci`, type check, tests, pack) and attaches its `.mcaddon`;
 5. publishes a GitHub release with generated notes.
 
-On 2026-10-27 both manifests said 0.1.0 and no tag had been pushed yet, so no release exists.
+The [releases page](https://github.com/m4bwav/minewright/releases) lists every version, starting with 0.1.0 on 2026-10-28.
 
 ## This wiki
 

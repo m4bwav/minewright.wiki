@@ -1,1 +1,1 @@
-This wiki describes minewright 0.1.0 (no release tag yet) and was last updated on 2026-10-27. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/minewright/issues).
+This wiki describes minewright 0.2.3 and was last updated on 2026-12-22. The command outputs were printed by the scripts of 0.1.0. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/minewright/issues).

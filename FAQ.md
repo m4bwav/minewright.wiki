@@ -34,9 +34,9 @@ No. It loads the behavior pack's logic and has no client. Its pack stack does no
 
 The skills and `mw_check.py` do, and CI runs them on macOS. Bedrock Dedicated Server ships for Windows and Linux x64 only, so live tests on a Mac need a Linux VM or container. The Linux build has not been run with `bds_run.py` yet; only Windows has.
 
-## Dependabot wants to bump ESLint to 10 in the example. Should I merge it?
+## Can I use ESLint 10 or TypeScript 7?
 
-Not yet. `eslint-plugin-minecraft-linting` 2.0.13 depends on `eslint ^9.17.0`, and `typescript-eslint` 8.72.1 allows only TypeScript below 6.1.0, so the example pins ESLint 9.39.5 and TypeScript 5.9.3 ([Project and packaging](Project-and-Packaging#typescript-build)). Three Dependabot pull requests were open on 2026-10-27: ESLint 10.13.0, `@eslint/js` 10.0.1 and `@types/node` 26.6.5. None was tested for this wiki.
+ESLint 10, yes. The example has used it since 2026-10-30, and the Minecraft plugin's rule still reports a planted `summon` command. TypeScript 7, not yet: npm refuses it next to `typescript-eslint`, whose peer range ends below 6.1.0 (checked with 8.77.0 on 2026-12-22). TypeScript 6.0.3 works. The full set is on [Project and packaging](Project-and-Packaging#typescript-build).
 
 ## Should I use Mojang's Creator Tools instead?
 

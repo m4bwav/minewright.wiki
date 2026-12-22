@@ -29,4 +29,4 @@ The two scripts, run for real on the example add-on, are on [Checks and the BDS 
 
 ## About these pages
 
-These pages describe minewright 0.1.0. Every command output on them was printed by that version's scripts, run on Windows 11 with Python 3.14.6, Node 24.18.0 and Bedrock Dedicated Server 1.26.60.6 against a copy of the example add-on (see [Development and release](Development-and-Release)). Nothing on these pages was checked in the game client: install, HUD, textures and playtests still need a person, as the README says.
+Version numbers and advice on these pages are those of minewright 0.2.3 (2026-12-22). The command outputs were printed by 0.1.0's scripts, run on Windows 11 with Python 3.14.6, Node 24.18.0 and Bedrock Dedicated Server 1.26.60.6 against a copy of the example add-on (see [Development and release](Development-and-Release)). Nothing on these pages was checked in the game client: install, HUD, textures and playtests still need a person, as the README says.

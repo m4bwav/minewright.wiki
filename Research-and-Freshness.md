@@ -16,17 +16,17 @@ Every version number and API claim in minewright comes from a dated research pas
 
 Each skill reads its `evergreen.json` at Step 0 of every use. If today is on or after `next_due`, or a `contradiction` is set, the agent says so in one line, does your task with the current content, and then refreshes the skill in the same session. Below the due date it spends nothing more.
 
-State on 2026-10-27, the day all five were written:
+State on 2026-12-22:
 
-| Skill | Tier | Interval | Next due | Volatile claims it watches |
-|---|---|---|---|---|
-| `minewright-project` | fast | 3 days | 2026-10-30 | `@minecraft/server` 2.11.0 and `server-ui` 2.3.0 stable; `min_engine_version` `[1, 26, 50]`; `core-build-tasks` 5.7.1; `eslint-plugin-minecraft-linting` 2.0.13; the Windows GDK path; MCPE-227874; consoles only through a Realm |
-| `minewright-hud` | fast | 3 days | 2026-10-30 | `hud_screen.json` still JSON UI; the Ore UI migration; `server-ui` 2.3.0; no item-render-by-id control; custom glyphs unofficial |
-| `minewright-workflow` | moderate | 14 days | 2026-11-10 | the stable module versions; GameTest has no stable release; custom add-ons earn no achievements; experiments are permanent; Creator Tools' MCP server and skills |
-| `minewright-checks` | moderate | 14 days | 2026-11-10 | Creator Tools 0.20.0 and its validate flags; Creator Tools needs Node 22+; the Blockception schemas release |
-| `minewright-server` | moderate | 30 days | 2026-11-26 | BDS 1.26.60.6 and its download URL; the module versions it accepts; the default `permissions.json`; no `/gametest runall`; the loopback SIDs; the console line formats |
+| Skill | Tier | Next due | Volatile claims it watches |
+|---|---|---|---|
+| `minewright-project` | moderate | 2027-01-20 | `@minecraft/server` 2.12.0 and `server-ui` 2.4.0 stable; `min_engine_version` `[1, 26, 70]`; `core-build-tasks` 5.7.1; the lint plugin and TypeScript 7; the Windows GDK path; consoles only through a Realm |
+| `minewright-hud` | moderate | 2027-01-20 | `hud_screen.json` still JSON UI; the Ore UI migration; `server-ui` 2.4.0 and its data-driven forms; no item-render-by-id control; custom glyphs unofficial |
+| `minewright-workflow` | moderate | 2027-01-20 | the stable module versions; GameTest has no stable release; custom add-ons earn no achievements; experiments are permanent; Creator Tools' MCP server and skills |
+| `minewright-checks` | moderate | 2027-01-20 | Creator Tools 0.23.1 and its validate flags; Creator Tools needs Node 22+; the Blockception schemas release |
+| `minewright-server` | moderate | 2027-01-20 | server 1.26.71.1 and its download URL; the module versions it accepts; the default `permissions.json`; no `/gametest runall`; the loopback SIDs; the console line formats |
 
-The two `fast` skills track what moves with every game release: module versions, engine versions, install paths and the JSON UI to Ore UI move. A refresh moves the interval: a finding that proves a core claim wrong shortens it a lot, a minor one leaves it, and a quiet pass lengthens it by half. Each tier has a floor and a ceiling (fast: 3 to 21 days; moderate: 14 to 90).
+Almost everything here moves with the game, whose last releases came six weeks apart (2026-09-15, 10-27 and 12-08). So all five are due the day after the next expected one. A refresh moves the interval: a finding that proves a core claim wrong shortens it a lot, a minor one leaves it, and a quiet pass lengthens it by half. Each tier has a floor and a ceiling (fast: 3 to 21 days; moderate: 14 to 90).
 
 ## How a refresh works
 

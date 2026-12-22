@@ -19,7 +19,7 @@ player.onScreenDisplay.setActionBar("Diamond  29:41");
 
 ## Should you add JSON UI?
 
-JSON UI is the resource-pack UI language, and `hud_screen.json` is still JSON UI in Mojang's current samples (updated for 1.26.50). But the community wiki warns that Ore UI, which resource packs cannot modify, is replacing it, and Mojang has published no timeline. The hotbar selector has already moved, and emojis and custom glyphs do not render on Ore UI screens. So the skill uses JSON UI only for polish, only on the HUD, always over layer 1, and tells you that risk in one line before writing any.
+JSON UI is the resource-pack UI language, and `hud_screen.json` is still JSON UI in Mojang's current samples (last changed for 1.26.60, the same file in 1.26.70). But the community wiki warns that Ore UI, which resource packs cannot modify, is replacing it, and Mojang has published no timeline. The hotbar selector has already moved, and emojis and custom glyphs do not render on Ore UI screens. So the skill uses JSON UI only for polish, only on the HUD, always over layer 1, and tells you that risk in one line before writing any.
 
 ## A popup that drops into a timer
 
@@ -45,7 +45,7 @@ No JSON UI control renders an item by id. The options, best first:
 
 ## Forms are dialogs, not a HUD
 
-`@minecraft/server-ui` (`ActionFormData`, `MessageFormData`, `ModalFormData`) takes over the screen and waits for an answer. It suits settings and confirmations an operator opens, not anything that must stay visible during play.
+`@minecraft/server-ui` (`ActionFormData`, `MessageFormData`, `ModalFormData`) takes over the screen and waits for an answer. It suits settings and confirmations an operator opens, not anything that must stay visible during play. The data-driven forms (`CustomForm`, `MessageBox`, stable since `server-ui` 2.1.0) can change while they are open, such as a shop that shows the player's coins. They are dialogs too.
 
 ## Verify
 

@@ -1,4 +1,4 @@
-How an add-on gets onto each device, from `minewright-project` (Step 5), `minewright-server` (Step 5) and the example's `INSTALL.md`. The skill gives you the steps for your platform only. Everything here was researched on 2026-10-27 against Minecraft Bedrock 1.26.60. None of it was re-run in the game client for this wiki.
+How an add-on gets onto each device, from `minewright-project` (Step 5), `minewright-server` (Step 5) and the example's `INSTALL.md`. The skill gives you the steps for your platform only. Everything here was researched on 2026-10-27 against Minecraft Bedrock 1.26.60; the Windows folders, the console route and the import bug were checked again on 2026-12-22 for 1.26.70. None of it was re-run in the game client for this wiki.
 
 ## Windows (the GDK build)
 
@@ -12,9 +12,9 @@ The current Windows build of Minecraft Bedrock (from the Microsoft Store or mine
 
 Tutorials older than the GDK move still point at the legacy folder, and the README lists install steps for the old folder among the mistakes agents make without the skill.
 
-### Import with the game closed
+### Import
 
-Double-clicking an `.mcaddon` imports it, but only when Minecraft is fully closed. With the game running, the import silently does nothing (Mojang bug MCPE-227874, fix slated for Preview 1.26.70.20, not yet in a release on 2026-10-27). Close Minecraft, then double-click: the game starts and shows one "Successfully imported" message per pack.
+Close Minecraft, then double-click the `.mcaddon`: the game starts and shows one "Successfully imported" message per pack. Before game version 1.26.70 the import did nothing, without a message, while the game was running (Mojang bug MCPE-227874, resolved 2026-12-08).
 
 If the import still does nothing, install by hand:
 

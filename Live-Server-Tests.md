@@ -4,7 +4,7 @@ Files: [`skills/minewright-server/SKILL.md`](https://github.com/m4bwav/minewrigh
 
 ## Getting BDS, once, with your yes
 
-BDS ships for Windows and Linux x64 only. The download is about 89 MB from minecraft.net and comes under the Minecraft EULA. The skill asks before the first download; your yes is the `--download` flag. The server goes to `%LOCALAPPDATA%\minewright\bds\<version>` on Windows or `~/.cache/minewright/bds/<version>` elsewhere. The default version is 1.26.60.6. Without `--download` and without a cached copy, the script stops with exit 2 and downloads nothing. `--bds-dir` uses a BDS folder you already have.
+BDS ships for Windows and Linux x64 only. The download is about 89 MB from minecraft.net and comes under the Minecraft EULA. The skill asks before the first download; your yes is the `--download` flag. The server goes to `%LOCALAPPDATA%\minewright\bds\<version>` on Windows or `~/.cache/minewright/bds/<version>` elsewhere. The default version is 1.26.71.1. Without `--download` and without a cached copy, the script stops with exit 2 and downloads nothing. `--bds-dir` uses a BDS folder you already have.
 
 ## What a run does
 
@@ -30,7 +30,7 @@ The add-on answers a script event with one line per check, printed with `console
 [MWTEST] DONE
 ```
 
-No PASS marker at all usually means the script never loaded. The report's `errors` then names a module version the server lacks (the error lists the versions it has) or a runtime exception with file and line.
+No PASS marker at all usually means the script never loaded. The report's `errors` then names a module version newer than the server has (since 0.2.3 the error ends with the versions the server lists) or a runtime exception with file and line.
 
 ## What was verified on BDS 1.26.60.6
 

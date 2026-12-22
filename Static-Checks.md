@@ -29,10 +29,10 @@ Node tools run with `npx --no-install` from the project folder, so nothing is do
 Mojang's validator (`@minecraft/creator-tools`, Node 22+) runs only when asked:
 
 - `--mct` uses `mct` from the project's `node_modules` or from PATH;
-- `--mct-npx` runs `npx -y @minecraft/creator-tools@0.20.0`, which downloads about 160 MB once, so the skill asks first;
+- `--mct-npx` runs `npx -y @minecraft/creator-tools@0.23.1`, which downloads about 160 MB once, so the skill asks first;
 - `--mct-bin PATH` names the executable.
 
-The script copies only the pack folders into a temporary `behavior_packs/` and `resource_packs/` layout and validates that. Run on a project folder, mct reports art, workflows and configs as errors. Three known false positives of 0.20.0 go to a separate `noise` list: "uv_anim is missing" on render controllers, FORMATVER asking client entities for 1.26.50, and UNLINK on vanilla textures in UI files.
+The script copies only the pack folders into a temporary `behavior_packs/` and `resource_packs/` layout and validates that. Run on a project folder, mct reports art, workflows and configs as errors. Known false positives go to a separate `noise` list: FORMATVER asking client entities for the current game version, and UNLINK on vanilla textures in UI files (0.20.0 also reported "uv_anim is missing" on render controllers).
 
 The README records that the example passes all eight checks with `--mct-npx`. This wiki did not re-run Creator Tools: the run on [Checks and the BDS harness](Checks-and-the-BDS-Harness) shows `mct` as a skip.
 

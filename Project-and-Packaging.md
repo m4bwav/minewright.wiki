@@ -18,36 +18,58 @@ One namespace, lowercase letters, digits and underscores: `given_jar`, not `give
 
 ## Manifests
 
-The numbers below were checked on 2026-10-27. The skill re-checks them before use.
+The numbers below were checked on 2026-12-22. The skill re-checks them before use.
 
 - `format_version` 2; every UUID new and used once (a shared UUID can stop a pack loading).
-- `min_engine_version` `[1, 26, 50]`, what Mojang's own samples use. Never above the oldest game version your players have.
-- Script modules by plain version string: `@minecraft/server` `2.11.0` and `@minecraft/server-ui` `2.3.0`.
+- `min_engine_version` `[1, 26, 70]`, what Mojang's own samples use. Never above the oldest game version your players have.
+- Script modules by plain version string: the lowest stable version that has the APIs you use, and none newer than the oldest game your players run (table below).
 - The resource pack depends on the behavior pack's header UUID (and the other way round), so they travel together.
 - Bump `header.version` on every release you hand out, or a device may keep its cached copy.
 
-Bedrock Dedicated Server 1.26.60.6 lists the module versions it accepts when asked for one it lacks: `@minecraft/server` 0.1.0, 1.19.0, 2.11.0, 2.12.0-beta and 3.0.0-alpha, and `@minecraft/server-ui` 0.1.0, 1.3.0, 2.3.0, 2.4.0-beta and 3.0.0-alpha.
+### Module versions and game versions
+
+A stable module version comes out on the day of the game release that carries it:
+
+| Game | Released | `@minecraft/server` | `@minecraft/server-ui` |
+|---|---|---|---|
+| 1.26.70 | 2026-12-08 | 2.12.0 | 2.4.0 |
+| 1.26.60 | 2026-10-27 | 2.11.0 | 2.3.0 |
+| 1.26.50 | 2026-09-15 | 2.10.0 | 2.2.0 |
+| 1.26.40 | 2026-08-04 | 2.9.0 | 2.1.0 |
+
+Older versions load on a newer game: on Bedrock Dedicated Server 1.26.71.1 a test pack ran with `@minecraft/server` 2.12.0, 2.11.0, 2.0.0 and 1.15.0. A newer one does not. Asked for 2.13.0, the server logs `requested invalid version`, lists what it has (0.1.0, 1.19.0, 2.12.0, 2.13.0-beta, 3.0.0-alpha) and runs none of the pack's scripts.
 
 ### Component names move with `format_version`
 
-A behavior-pack entity is parsed against the schema of its `format_version`. From 1.26.10 the schema no longer knows `minecraft:pushable`: use `minecraft:pushable_by_entity: {}` and `minecraft:pushable_by_block: {}`, or neither. Bedrock Dedicated Server then refuses the whole entity, and the game shows no error at all. `mw_check.py`'s `components` check catches it ([Static checks](Static-Checks)). Creator Tools 0.20.0 recommends raising entity versions to 1.26.50 without flagging the components the raise breaks, so after any raise the skill reruns the checks and the server self-test.
+A behavior-pack entity is parsed against the schema of its `format_version`. From 1.26.10 the schema no longer knows `minecraft:pushable`: use `minecraft:pushable_by_entity: {}` and `minecraft:pushable_by_block: {}`, or neither. Bedrock Dedicated Server then refuses the whole entity, and the game shows no error at all. `mw_check.py`'s `components` check catches it ([Static checks](Static-Checks)). Creator Tools recommends raising entity versions to the current game without flagging the components the raise breaks, so after any raise the skill reruns the checks and the server self-test.
 
 Vanilla resource files still use old versions (client entities 1.10.0; render controllers, animations and geometry 1.8.0), so there is no need to raise those.
 
+### Moving an add-on to a newer game
+
+Creator Tools 0.22 and later has `mct upgrade`. It works on a copy, raises `min_engine_version`, pack versions, script modules and item and block formats, and writes `upgrade-report.md` with what to playtest. Entity `format_version`s stay as they are.
+
+<!-- outputs: skip (a command to adapt, not output) -->
+```
+npx -y @minecraft/creator-tools@0.23.1 upgrade -i my-addon -o my-addon-upgraded
+```
+
+On the example add-on it changed two of 64 files, and the copy passed all 11 self-test markers on server 1.26.71.1.
+
 ## TypeScript build
 
-The npm types must match the manifest. The newest TypeScript (7.x) and ESLint (10.x) break the Minecraft lint plugin, so the skill pins a set that installs and lints together:
+The npm types must match the manifest. npm refuses TypeScript 7 next to `typescript-eslint`, so the skill pins a set that installs and lints together. The [example's package.json](https://github.com/m4bwav/minewright/blob/main/examples/given-jar/package.json) holds it, and CI tests it on every change:
 
 | Package | Pin | Why |
 |---|---|---|
-| `@minecraft/server` | 2.11.0 | equals the manifest's module version |
-| `@minecraft/vanilla-data` | 1.26.60 | ids for the current game |
-| `typescript` | 5.9.3 | `typescript-eslint` 8.72.1 allows only `<6.1.0`; `eslint-plugin-minecraft-linting` 2.0.13 depends on `typescript ^5.6.0` |
-| `eslint`, `@eslint/js` | 9.39.5 | the Minecraft lint plugin depends on `eslint ^9.17.0` |
-| `typescript-eslint` | 8.72.1 | flat config with type-aware rules |
+| `@minecraft/server` | 2.12.0 | equals the manifest's module version |
+| `@minecraft/vanilla-data` | 1.26.70 | ids for the current game |
+| `typescript` | 6.0.3 | `typescript-eslint` allows only `<6.1.0`; 5.9.3 works too |
+| `eslint`, `@eslint/js` | 10.17.0, 10.0.1 | the Minecraft lint plugin installs an ESLint 9 of its own, but its rule runs under 10 |
+| `typescript-eslint` | 8.75.0 | flat config with type-aware rules |
 | `eslint-plugin-minecraft-linting` | 2.0.13 | Script API rules from Mojang |
 | `esbuild` | 0.28.2 | bundles `src/main.ts`; `--external:@minecraft/*` works |
-| `@types/node` | 24.19.2 | `node:test` types for the unit tests |
+| `@types/node` | 26.6.12 | `node:test` types for the unit tests |
 
 The build script from the skill (the example add-on uses the same line):
 

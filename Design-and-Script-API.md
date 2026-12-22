@@ -31,7 +31,7 @@ The reply names the page it used. A page it cannot reach makes the API "unverifi
 
 ## Stable modules only
 
-- `@minecraft/server` and `@minecraft/server-ui` by their stable version strings (2.11.0 and 2.3.0 on 2026-10-27; current numbers on [Project and packaging](Project-and-Packaging)).
+- `@minecraft/server` and `@minecraft/server-ui` by a stable version string: the lowest that has the APIs you use, because a game older than that version loads no script of the pack. Numbers: [Project and packaging](Project-and-Packaging#manifests).
 - A `-beta` version needs the Beta APIs experiment, and turning on any experiment marks the world experimental for good.
 - `@minecraft/server-gametest` has never had a stable release, so the scriptevent self-test is the default test route, not GameTest.
 - Custom add-ons do not earn achievements, experiments or not; only Marketplace add-ons do. The skill tells you before you build on a survival world you care about.
